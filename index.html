@@ -126,24 +126,28 @@ section{padding:clamp(54px,8vw,88px) 0;}
 .plan-section .eyebrow{color:#D8B98C;}
 .plan-section .eyebrow::before{background:#D8B98C;}
 .plan-wrap{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;}
+@media(min-width:760px) and (max-width:959px){.plan-wrap{grid-template-columns:1fr 1fr;gap:32px;}}
 @media(min-width:960px){.plan-wrap{grid-template-columns:1.15fr .85fr;gap:48px;}}
 .plan-svg-holder{background:rgba(251,248,242,.04);border:1px solid rgba(251,248,242,.14);border-radius:3px;padding:clamp(16px,3vw,32px);}
 .plan-svg-holder svg{width:100%;height:auto;}
-.plan-building{cursor:pointer;transition:fill .2s;}
-.plan-building{fill:rgba(251,248,242,.1);stroke:rgba(251,248,242,.5);stroke-width:1;}
-.plan-building:hover,.plan-building:focus-visible,.plan-building.is-active{fill:rgba(220,169,111,.35);stroke:#DCA96F;}
+.plan-building{cursor:pointer;transition:fill .2s;fill:rgba(251,248,242,.1);stroke:rgba(251,248,242,.5);stroke-width:1;}
+.plan-building:focus-visible,.plan-building.is-active{fill:rgba(220,169,111,.35);stroke:#DCA96F;}
+@media(hover:hover) and (pointer:fine){.plan-building:hover{fill:rgba(220,169,111,.35);stroke:#DCA96F;}}
 .plan-label{font-family:var(--mono);font-size:9px;letter-spacing:.06em;fill:#E6DFD1;text-transform:uppercase;pointer-events:none;}
 .plan-key{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
-.plan-key li{border-left:2px solid rgba(251,248,242,.18);padding:2px 0 2px 16px;transition:border-color .2s;}
+.plan-key li{border-left:2px solid rgba(251,248,242,.18);padding:4px 0 4px 16px;transition:border-color .2s,background .2s;cursor:pointer;border-radius:0 3px 3px 0;}
+.plan-key li:hover{background:rgba(251,248,242,.05);}
+.plan-key li:focus-visible{outline:2.5px solid #DCA96F;outline-offset:2px;}
 .plan-key li.is-active{border-color:#DCA96F;}
 .plan-key b{display:block;font-family:var(--display);font-size:19px;font-weight:600;color:var(--byre);}
 .plan-key span{display:block;font-size:14.5px;color:#C9BCA6;margin-top:3px;}
-.plan-note{margin-top:26px;font-family:var(--mono);font-size:11.5px;color:#9C8E78;line-height:1.7;}
+.plan-note{margin-top:26px;font-family:var(--body);font-size:14px;color:#C9BCA6;line-height:1.7;}
 
 /* units */
 .units{background:var(--byre);}
 .units-grid{display:grid;grid-template-columns:1fr;gap:2px;background:var(--edge);border:1px solid var(--edge);}
-@media(min-width:820px){.units-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:700px){.units-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1000px){.units-grid{grid-template-columns:repeat(3,1fr);}}
 .unit-card{background:var(--paper);display:flex;flex-direction:column;}
 .unit-ph{aspect-ratio:5/4;}
 .unit-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;flex:1;}
@@ -306,11 +310,11 @@ footer a{color:#E6DFD1;text-decoration:underline;}
         </div>
         <div>
           <ul class="plan-key" id="planKey">
-            <li data-unit="barn" class="is-active"><b>The Barn</b><span>The largest of the three, built into the old grain store — open and high-beamed.</span></li>
-            <li data-unit="byre"><b>The Byre</b><span>Once housed livestock. Now a quieter corner of the steading, close to the courtyard.</span></li>
-            <li data-unit="bothy"><b>The Bothy</b><span>The smallest building, reworked for fewer guests with the courtyard on the doorstep.</span></li>
+            <li data-unit="barn" class="is-active" tabindex="0" role="button" aria-label="The Barn — jump to details"><b>The Barn</b><span>The largest of the three, built into the old grain store — open and high-beamed.</span></li>
+            <li data-unit="byre" tabindex="0" role="button" aria-label="The Byre — jump to details"><b>The Byre</b><span>Once housed livestock. Now a quieter corner of the steading, close to the courtyard.</span></li>
+            <li data-unit="bothy" tabindex="0" role="button" aria-label="The Bothy — jump to details"><b>The Bothy</b><span>The smallest building, reworked for fewer guests with the courtyard on the doorstep.</span></li>
           </ul>
-          <p class="plan-note">Click or tab through a building above to jump straight to that unit below — the same interaction a guest would use to move from "which one?" to "tell me more" without leaving the page.</p>
+          <p class="plan-note">Select a building, in the plan or in the list, to see what it's like inside.</p>
         </div>
       </div>
     </div>
@@ -461,6 +465,10 @@ footer a{color:#E6DFD1;text-decoration:underline;}
   });
   keyItems.forEach(function(k){
     k.addEventListener('mouseenter', function(){ setActive(k.getAttribute('data-unit')); });
+    k.addEventListener('click', function(){ activateUnit(k.getAttribute('data-unit')); });
+    k.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateUnit(k.getAttribute('data-unit')); }
+    });
   });
 })();
 </script>
