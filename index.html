@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Williamstone Farm Steadings | Award-Winning Steading Stays, North Berwick — Concept</title>
+<meta name="description" content="Concept redesign: three award-winning self-catering stays inside an 1890s North Berwick steading conversion. Herald Property Award winner, Sawday's-listed.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#A99B87;
+  --stone-deep:#8C7C67;
+  --pantile:#8B4536;
+  --pantile-deep:#6E362A;
+  --byre:#F4EFE5;
+  --byre-2:#EAE1D0;
+  --paper:#FBF8F2;
+  --ink:#2B2723;
+  --ink-soft:#5E564A;
+  --beam:#3E332A;
+  --lichen:#707A5F;
+  --edge:rgba(43,39,35,.15);
+  --edge-soft:rgba(43,39,35,.08);
+  --gold:#B99456;
+
+  --display:'Fraunces','Iowan Old Style',Georgia,serif;
+  --body:'Public Sans',system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+
+  --wrap:1180px;
+  --gutter:clamp(20px,5vw,56px);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;}}
+body{margin:0;background:var(--byre);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+img,svg{max-width:100%;display:block;}
+a{color:inherit;}
+:focus-visible{outline:2.5px solid var(--pantile-deep);outline-offset:3px;border-radius:2px;}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);}
+
+.demo-banner{background:var(--beam);color:var(--byre);font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-align:center;padding:9px 16px;}
+.demo-banner strong{color:#E8C48A;}
+
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--pantile-deep);margin:0 0 16px;display:flex;align-items:center;gap:9px;}
+.eyebrow::before{content:"";width:16px;height:1px;background:var(--pantile-deep);}
+.eyebrow--pale{color:#D8B98C;}
+.eyebrow--pale::before{background:#D8B98C;}
+
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.01em;line-height:1.06;margin:0;color:var(--ink);}
+em{font-style:italic;font-weight:500;}
+p{margin:0;}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(251,248,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge);}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:76px;flex-wrap:wrap;padding:10px 0;}
+.wordmark{font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;line-height:1.15;}
+.wordmark span{font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;}
+.nav{display:none;gap:26px;list-style:none;margin:0;padding:0;}
+.nav a{font-size:14.5px;text-decoration:none;color:var(--ink-soft);}
+.nav a:hover{color:var(--pantile-deep);}
+@media(min-width:900px){.nav{display:flex;}}
+.header-cta{display:flex;align-items:center;gap:12px;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:600;font-size:15px;padding:13px 23px;border-radius:3px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,color .15s;white-space:nowrap;}
+.btn:active{transform:translateY(1px);}
+.btn--primary{background:var(--pantile);color:#fff;}
+.btn--primary:hover{background:var(--pantile-deep);}
+.btn--line{border-color:var(--edge);color:var(--ink);}
+.btn--line:hover{border-color:var(--pantile-deep);color:var(--pantile-deep);}
+.btn--pale{border-color:rgba(251,248,242,.4);color:var(--byre);}
+.btn--pale:hover{border-color:var(--byre);background:rgba(251,248,242,.08);}
+.btn--sm{padding:10px 17px;font-size:13.5px;}
+.btn--full{width:100%;}
+
+/* hero */
+.hero{position:relative;background:var(--beam);color:var(--byre);overflow:hidden;}
+.hero-art{position:absolute;inset:0;width:100%;height:100%;opacity:.5;}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,24,18,.35) 0%,rgba(30,24,18,.6) 55%,rgba(30,24,18,.92) 100%);}
+.hero-inner{position:relative;z-index:2;padding:clamp(60px,10vw,116px) 0 clamp(48px,7vw,76px);max-width:680px;}
+.hero h1{font-size:clamp(34px,5.8vw,56px);color:var(--byre);}
+.hero h1 em{color:#DCA96F;}
+.hero-sub{font-size:clamp(16px,2vw,18.5px);color:#E6DFD1;max-width:52ch;margin:20px 0 0;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
+
+.credential-bar{position:relative;z-index:2;background:rgba(20,16,12,.6);border-top:1px solid rgba(251,248,242,.14);}
+.credential-grid{display:grid;grid-template-columns:1fr;}
+@media(min-width:680px){.credential-grid{grid-template-columns:repeat(3,1fr);}}
+.credential-grid div{padding:18px var(--gutter);border-top:1px solid rgba(251,248,242,.1);display:flex;align-items:center;gap:12px;}
+@media(min-width:680px){.credential-grid div{border-top:0;border-right:1px solid rgba(251,248,242,.1);padding:18px 20px;}.credential-grid div:last-child{border-right:0;}}
+.credential-grid b{display:block;font-family:var(--display);font-weight:600;font-size:15px;color:var(--byre);}
+.credential-grid span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#C9BCA6;}
+.credential-mark{width:30px;height:30px;flex:none;color:#DCA96F;}
+
+section{padding:clamp(54px,8vw,88px) 0;}
+.section-head{max-width:620px;margin-bottom:42px;}
+.section-head h2{font-size:clamp(26px,4vw,38px);}
+.section-head p{color:var(--ink-soft);font-size:16.5px;margin:16px 0 0;}
+
+/* story */
+.story{background:var(--paper);}
+.story-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;}
+@media(min-width:880px){.story-grid{grid-template-columns:1fr 1fr;gap:56px;}}
+.story-copy p{color:var(--ink-soft);font-size:16.5px;margin:0 0 16px;}
+.story-copy p:last-child{margin-bottom:0;}
+.story-copy .lede{font-family:var(--display);font-size:20px;color:var(--ink);font-weight:500;line-height:1.4;}
+.timeline{display:flex;gap:0;margin-top:28px;border-top:1px solid var(--edge);padding-top:18px;}
+.timeline div{flex:1;padding-right:14px;}
+.timeline b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--pantile-deep);text-transform:uppercase;}
+.timeline span{display:block;font-size:14px;color:var(--ink-soft);margin-top:4px;}
+
+.ph{position:relative;background:linear-gradient(155deg,var(--stone) 0%,var(--stone-deep) 100%);border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:rgba(251,248,242,.85);text-align:center;}
+.ph-tag{position:absolute;top:12px;left:12px;background:rgba(30,24,18,.72);color:#F0E6D2;font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:2px;}
+.ph-label{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:0 24px;line-height:1.5;}
+.ph--story{aspect-ratio:4/5;}
+
+/* steading plan — signature device */
+.plan-section{background:var(--beam);color:var(--byre);}
+.plan-section h2,.plan-section h3{color:var(--byre);}
+.plan-section .section-head p{color:#C9BCA6;}
+.plan-section .eyebrow{color:#D8B98C;}
+.plan-section .eyebrow::before{background:#D8B98C;}
+.plan-wrap{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;}
+@media(min-width:960px){.plan-wrap{grid-template-columns:1.15fr .85fr;gap:48px;}}
+.plan-svg-holder{background:rgba(251,248,242,.04);border:1px solid rgba(251,248,242,.14);border-radius:3px;padding:clamp(16px,3vw,32px);}
+.plan-svg-holder svg{width:100%;height:auto;}
+.plan-building{cursor:pointer;transition:fill .2s;}
+.plan-building{fill:rgba(251,248,242,.1);stroke:rgba(251,248,242,.5);stroke-width:1;}
+.plan-building:hover,.plan-building:focus-visible,.plan-building.is-active{fill:rgba(220,169,111,.35);stroke:#DCA96F;}
+.plan-label{font-family:var(--mono);font-size:9px;letter-spacing:.06em;fill:#E6DFD1;text-transform:uppercase;pointer-events:none;}
+.plan-key{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;}
+.plan-key li{border-left:2px solid rgba(251,248,242,.18);padding:2px 0 2px 16px;transition:border-color .2s;}
+.plan-key li.is-active{border-color:#DCA96F;}
+.plan-key b{display:block;font-family:var(--display);font-size:19px;font-weight:600;color:var(--byre);}
+.plan-key span{display:block;font-size:14.5px;color:#C9BCA6;margin-top:3px;}
+.plan-note{margin-top:26px;font-family:var(--mono);font-size:11.5px;color:#9C8E78;line-height:1.7;}
+
+/* units */
+.units{background:var(--byre);}
+.units-grid{display:grid;grid-template-columns:1fr;gap:2px;background:var(--edge);border:1px solid var(--edge);}
+@media(min-width:820px){.units-grid{grid-template-columns:repeat(3,1fr);}}
+.unit-card{background:var(--paper);display:flex;flex-direction:column;}
+.unit-ph{aspect-ratio:5/4;}
+.unit-body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;flex:1;}
+.unit-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--pantile-deep);}
+.unit-body h3{font-size:24px;}
+.unit-body p{color:var(--ink-soft);font-size:15.5px;flex:1;}
+.unit-body .btn{margin-top:6px;}
+
+/* setting */
+.setting{background:var(--paper);}
+.setting-grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:start;}
+@media(min-width:880px){.setting-grid{grid-template-columns:1fr 1fr;gap:56px;}}
+.dims{list-style:none;margin:0;padding:0;}
+.dims li{display:flex;align-items:baseline;gap:0;padding:16px 0;border-top:1px solid var(--edge);}
+.dims li:last-child{border-bottom:1px solid var(--edge);}
+.dims .dim-label{font-family:var(--body);font-weight:600;font-size:15.5px;width:120px;flex:none;color:var(--ink);}
+.dims .dim-rule{flex:1;position:relative;height:1px;background:repeating-linear-gradient(90deg,var(--stone-deep) 0 4px,transparent 4px 9px);margin:0 14px;top:1px;}
+.dims .dim-val{font-family:var(--mono);font-size:13.5px;color:var(--pantile-deep);white-space:nowrap;}
+.setting-copy p{color:var(--ink-soft);font-size:16.5px;margin:0 0 16px;}
+.setting-copy p:last-child{margin-bottom:0;}
+
+/* plaque wall — proof */
+.plaques{background:linear-gradient(155deg,#B7A98F 0%,#9C8E72 45%,#8C7C63 100%);position:relative;}
+.plaques::before{content:"";position:absolute;inset:0;opacity:.5;background-image:repeating-linear-gradient(0deg,rgba(43,39,35,.05) 0 2px,transparent 2px 46px),repeating-linear-gradient(90deg,rgba(43,39,35,.04) 0 2px,transparent 2px 130px);}
+.plaques .section-head{position:relative;z-index:1;}
+.plaques .eyebrow{color:var(--beam);}
+.plaques .eyebrow::before{background:var(--beam);}
+.plaques .section-head p{color:var(--beam);opacity:.75;}
+.plaque-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:22px;}
+@media(min-width:700px){.plaque-grid{grid-template-columns:1fr 1fr;}}
+.plaque{background:var(--beam);color:var(--byre);padding:32px 30px;border-radius:2px;box-shadow:0 14px 30px rgba(20,16,12,.28);position:relative;}
+.plaque::before{content:"";position:absolute;top:14px;left:14px;right:14px;bottom:14px;border:1px solid rgba(251,248,242,.22);pointer-events:none;}
+.plaque-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#DCA96F;margin-bottom:14px;}
+.plaque h3{font-size:21px;color:var(--byre);line-height:1.3;}
+.plaque p{margin-top:12px;color:#C9BCA6;font-size:14.5px;line-height:1.6;}
+
+/* enquire */
+.enquire{background:var(--paper);}
+.enquire-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+@media(min-width:880px){.enquire-grid{grid-template-columns:1.1fr .9fr;gap:56px;}}
+.enquire-copy p{color:var(--ink-soft);font-size:16.5px;margin:16px 0 0;max-width:48ch;}
+.contact-card{background:var(--byre);border:1px solid var(--edge);border-radius:3px;padding:30px;}
+.contact-card h3{font-size:19px;margin-bottom:18px;}
+.contact-row{display:flex;flex-direction:column;gap:16px;}
+.contact-item{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-top:1px solid var(--edge);}
+.contact-item:first-child{border-top:0;padding-top:0;}
+.contact-item .clabel{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);}
+.contact-item a{font-family:var(--display);font-size:18px;font-weight:500;text-decoration:none;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;}
+.contact-item a:hover{color:var(--pantile-deep);}
+.unit-ctas{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+
+/* footer */
+footer{background:var(--beam);color:#C9BCA6;padding:38px 0;}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;font-size:13px;}
+footer a{color:#E6DFD1;text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">CONCEPT DEMO for Williamstone Farm Steadings, built by <strong>Longshore Studio</strong> — placeholder imagery throughout, not affiliated with or endorsed by the business, private &amp; unindexed</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="wordmark">Williamstone Farm Steadings<span>North Berwick &middot; Self-Catering</span></a>
+    <ul class="nav">
+      <li><a href="#story">The Steading</a></li>
+      <li><a href="#units">The Units</a></li>
+      <li><a href="#setting">The Setting</a></li>
+      <li><a href="#award">The Award</a></li>
+    </ul>
+    <div class="header-cta">
+      <a href="#enquire" class="btn btn--primary btn--sm">Check availability</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-label="Introduction">
+    <svg class="hero-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="1200" height="700" fill="#3E332A"/>
+      <polygon points="80,430 260,430 260,300 170,220 80,300" fill="#4A3D31"/>
+      <polygon points="300,430 560,430 560,270 430,170 300,270" fill="#453A2E"/>
+      <polygon points="600,430 880,430 880,290 740,190 600,290" fill="#4E4132"/>
+      <polygon points="920,430 1140,430 1140,320 1030,250 920,320" fill="#463B2F"/>
+      <rect x="0" y="420" width="1200" height="280" fill="#332B22"/>
+      <g stroke="#5C4C3A" stroke-width="2" fill="none" opacity=".6">
+        <line x1="0" y1="430" x2="1200" y2="430"/>
+      </g>
+    </svg>
+    <div class="wrap hero-inner">
+      <p class="eyebrow eyebrow--pale">Concept redesign &middot; North Berwick, East Lothian</p>
+      <h1>Three award-winning stays inside an <em>1890s</em> steading.</h1>
+      <p class="hero-sub">The Barn, The Byre and The Bothy — a grade B listed farm steading, carefully restored on the edge of North Berwick, four acres from the sea.</p>
+      <div class="hero-cta">
+        <a href="#enquire" class="btn btn--primary">Check availability</a>
+        <a href="#units" class="btn btn--pale">See the three units</a>
+      </div>
+    </div>
+    <div class="credential-bar">
+      <div class="wrap credential-grid">
+        <div>
+          <svg class="credential-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3l11 6v6c0 8-5 12.5-11 14-6-1.5-11-6-11-14V9l11-6z" stroke="currentColor" stroke-width="1.6"/><path d="M11 16l3.2 3.4L21 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Herald Property Award</b><span>Best Renovation / Conversion, Scotland</span></div>
+        </div>
+        <div>
+          <svg class="credential-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M5 12h22M11 6v6M21 6v6" stroke="currentColor" stroke-width="1.6"/></svg>
+          <div><b>Featured by Sawday's</b><span>Selected boutique travel guide</span></div>
+        </div>
+        <div>
+          <svg class="credential-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.6"/><path d="M16 9v7l5 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div><b>1890 &rarr; 2017</b><span>Farm buildings, fully restored</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <p class="eyebrow">The Conversion</p>
+        <p class="lede">In 1890, these buildings held grain and farm machinery. In 2017, they were reopened as three self-catering homes.</p>
+        <p>The stone walls and red pantile roofs stayed. Everything behind them was rebuilt — exposed beams left honest, interiors kept contemporary and pared back rather than dressed up as a pastiche of the past.</p>
+        <p>The restoration won the Herald Property Award for Best Renovation/Conversion in Scotland, and the steading was later selected for listing by Sawday's, a guide known for choosing places on character rather than star ratings alone.</p>
+        <div class="timeline">
+          <div><b>1890</b><span>Grain store &amp; farm buildings</span></div>
+          <div><b>2017</b><span>Restoration complete</span></div>
+          <div><b>2018</b><span>Herald Property Award</span></div>
+        </div>
+      </div>
+      <div class="ph ph--story" role="img" aria-label="Placeholder — exterior photograph of the restored steading courtyard, stone walls and red pantile roof">
+        <span class="ph-tag">Placeholder photograph</span>
+        <span class="ph-label">Steading courtyard &mdash; stone &amp; pantile, restored 2017</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="plan-section" id="plan" aria-labelledby="plan-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow eyebrow--pale">The Steading Plan</p>
+        <h2 id="plan-heading">Three buildings, one courtyard.</h2>
+        <p>The Barn, The Byre and The Bothy sit around the same working courtyard they always have. Select a building to see what it became.</p>
+      </div>
+      <div class="plan-wrap">
+        <div class="plan-svg-holder">
+          <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Steading courtyard plan with three buildings">
+            <rect x="40" y="40" width="220" height="120" class="plan-building" tabindex="0" data-unit="barn" aria-label="The Barn"/>
+            <text x="150" y="105" text-anchor="middle" class="plan-label">The Barn</text>
+
+            <rect x="40" y="200" width="140" height="100" class="plan-building" tabindex="0" data-unit="byre" aria-label="The Byre"/>
+            <text x="110" y="255" text-anchor="middle" class="plan-label">The Byre</text>
+
+            <rect x="220" y="220" width="120" height="90" class="plan-building" tabindex="0" data-unit="bothy" aria-label="The Bothy"/>
+            <text x="280" y="270" text-anchor="middle" class="plan-label">The Bothy</text>
+
+            <rect x="380" y="60" width="220" height="290" fill="none" stroke="rgba(251,248,242,.18)" stroke-dasharray="4 6"/>
+            <text x="490" y="205" text-anchor="middle" class="plan-label" opacity=".5">Courtyard</text>
+          </svg>
+        </div>
+        <div>
+          <ul class="plan-key" id="planKey">
+            <li data-unit="barn" class="is-active"><b>The Barn</b><span>The largest of the three, built into the old grain store — open and high-beamed.</span></li>
+            <li data-unit="byre"><b>The Byre</b><span>Once housed livestock. Now a quieter corner of the steading, close to the courtyard.</span></li>
+            <li data-unit="bothy"><b>The Bothy</b><span>The smallest building, reworked for fewer guests with the courtyard on the doorstep.</span></li>
+          </ul>
+          <p class="plan-note">Click or tab through a building above — the same interaction a guest would use to move from "which one?" to "check availability" without leaving the page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="units" id="units">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The Units</p>
+        <h2>Three buildings. Three different stays.</h2>
+        <p>Each restored on its own terms, sharing the same four acres of grounds and the same short walk to North Berwick.</p>
+      </div>
+      <div class="units-grid">
+        <article class="unit-card">
+          <div class="ph unit-ph" role="img" aria-label="Placeholder — interior photograph of The Barn, exposed beams and open living space">
+            <span class="ph-tag">Placeholder</span>
+            <span class="ph-label">The Barn &mdash; interior</span>
+          </div>
+          <div class="unit-body">
+            <span class="unit-tag">Former grain store</span>
+            <h3>The Barn</h3>
+            <p>The largest of the three steading buildings, open beneath the original roofline. Built for a group that wants room to spread out.</p>
+            <a href="#enquire" class="btn btn--line btn--sm btn--full">Check availability &mdash; The Barn</a>
+          </div>
+        </article>
+        <article class="unit-card">
+          <div class="ph unit-ph" role="img" aria-label="Placeholder — interior photograph of The Byre, contemporary interior within original stone walls">
+            <span class="ph-tag">Placeholder</span>
+            <span class="ph-label">The Byre &mdash; interior</span>
+          </div>
+          <div class="unit-body">
+            <span class="unit-tag">Former livestock byre</span>
+            <h3>The Byre</h3>
+            <p>One of the steading's quieter corners. Compact, private, and a short step from the courtyard and the other two buildings.</p>
+            <a href="#enquire" class="btn btn--line btn--sm btn--full">Check availability &mdash; The Byre</a>
+          </div>
+        </article>
+        <article class="unit-card">
+          <div class="ph unit-ph" role="img" aria-label="Placeholder — interior photograph of The Bothy, smallest of the three converted buildings">
+            <span class="ph-tag">Placeholder</span>
+            <span class="ph-label">The Bothy &mdash; interior</span>
+          </div>
+          <div class="unit-body">
+            <span class="unit-tag">Smallest of the three</span>
+            <h3>The Bothy</h3>
+            <p>Reworked for a couple or a small family who want the courtyard on their doorstep and the beach a short walk away.</p>
+            <a href="#enquire" class="btn btn--line btn--sm btn--full">Check availability &mdash; The Bothy</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="setting" id="setting">
+    <div class="wrap setting-grid">
+      <div>
+        <p class="eyebrow">The Setting</p>
+        <h2 style="font-size:clamp(26px,4vw,38px);margin-bottom:24px;">Farmland at the edge of town.</h2>
+        <ul class="dims">
+          <li><span class="dim-label">The beach</span><span class="dim-rule"></span><span class="dim-val">Short walk</span></li>
+          <li><span class="dim-label">North Berwick</span><span class="dim-rule"></span><span class="dim-val">Short walk</span></li>
+          <li><span class="dim-label">Edinburgh</span><span class="dim-rule"></span><span class="dim-val">30 min by train</span></li>
+          <li><span class="dim-label">Grounds</span><span class="dim-rule"></span><span class="dim-val">Four acres</span></li>
+        </ul>
+      </div>
+      <div class="setting-copy">
+        <p>Williamstone sits on its own four-acre plot of farmland on the edge of North Berwick — close enough to walk to the beach and the town centre, quiet enough that the courtyard still feels like a working steading rather than a car park.</p>
+        <p>North Berwick's train station puts Edinburgh Waverley half an hour away, so the setting works equally well for a coastal week or a few days with the city on the doorstep.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="plaques" id="award">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Recognition</p>
+        <h2 style="font-size:clamp(26px,4vw,38px);">Judged by people who look at a lot of buildings.</h2>
+      </div>
+      <div class="plaque-grid">
+        <div class="plaque">
+          <p class="plaque-eyebrow">Herald Property Awards, Scotland &middot; 2018</p>
+          <h3>Best Renovation / Conversion in Scotland</h3>
+          <p>Awarded for the restoration of the 1890 farm buildings into three self-catering homes, designed by LBA Architects.</p>
+        </div>
+        <div class="plaque">
+          <p class="plaque-eyebrow">Sawday's</p>
+          <h3>Selected for the Sawday's guide</h3>
+          <p>A boutique-travel directory known for choosing places on genuine character rather than star ratings alone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="enquire" id="enquire">
+    <div class="wrap enquire-grid">
+      <div class="enquire-copy">
+        <p class="eyebrow">Enquire</p>
+        <h2 style="font-size:clamp(26px,4vw,38px);">Check availability.</h2>
+        <p>Get in touch directly to ask about dates for The Barn, The Byre or The Bothy. In this concept, the enquiry route matches how Williamstone already takes bookings — direct, by phone or email, no third-party platform in between.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Get in touch</h3>
+        <div class="contact-row">
+          <div class="contact-item">
+            <span class="clabel">Email</span>
+            <a href="mailto:info@williamstonefarmsteadings.com">info@williamstonefarmsteadings.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="clabel">Phone</span>
+            <a href="tel:+441620481107">01620 481107</a>
+          </div>
+        </div>
+        <div class="unit-ctas">
+          <a href="mailto:info@williamstonefarmsteadings.com?subject=Enquiry%20-%20The%20Barn" class="btn btn--line btn--sm btn--full">Enquire &mdash; The Barn</a>
+          <a href="mailto:info@williamstonefarmsteadings.com?subject=Enquiry%20-%20The%20Byre" class="btn btn--line btn--sm btn--full">Enquire &mdash; The Byre</a>
+          <a href="mailto:info@williamstonefarmsteadings.com?subject=Enquiry%20-%20The%20Bothy" class="btn btn--line btn--sm btn--full">Enquire &mdash; The Bothy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>Concept demo built by <a href="#top">Longshore Studio</a> for review purposes only &mdash; placeholder imagery, not the live Williamstone Farm Steadings site.</span>
+    <span>Not indexed &middot; private link</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var buildings = document.querySelectorAll('.plan-building');
+  var keyItems = document.querySelectorAll('.plan-key li');
+  function setActive(unit){
+    buildings.forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-unit') === unit); });
+    keyItems.forEach(function(k){ k.classList.toggle('is-active', k.getAttribute('data-unit') === unit); });
+  }
+  buildings.forEach(function(b){
+    b.addEventListener('mouseenter', function(){ setActive(b.getAttribute('data-unit')); });
+    b.addEventListener('focus', function(){ setActive(b.getAttribute('data-unit')); });
+    b.addEventListener('click', function(){
+      var el = document.getElementById('units');
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+    b.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
+    });
+  });
+  keyItems.forEach(function(k){
+    k.addEventListener('mouseenter', function(){ setActive(k.getAttribute('data-unit')); });
+  });
+})();
+</script>
+
+</body>
+</html>
