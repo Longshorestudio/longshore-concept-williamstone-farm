@@ -291,13 +291,13 @@ footer a{color:#E6DFD1;text-decoration:underline;}
       <div class="plan-wrap">
         <div class="plan-svg-holder">
           <svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Steading courtyard plan with three buildings">
-            <rect x="40" y="40" width="220" height="120" class="plan-building" tabindex="0" data-unit="barn" aria-label="The Barn"/>
+            <rect x="40" y="40" width="220" height="120" class="plan-building" tabindex="0" role="button" data-unit="barn" aria-label="The Barn — jump to details"/>
             <text x="150" y="105" text-anchor="middle" class="plan-label">The Barn</text>
 
-            <rect x="40" y="200" width="140" height="100" class="plan-building" tabindex="0" data-unit="byre" aria-label="The Byre"/>
+            <rect x="40" y="200" width="140" height="100" class="plan-building" tabindex="0" role="button" data-unit="byre" aria-label="The Byre — jump to details"/>
             <text x="110" y="255" text-anchor="middle" class="plan-label">The Byre</text>
 
-            <rect x="220" y="220" width="120" height="90" class="plan-building" tabindex="0" data-unit="bothy" aria-label="The Bothy"/>
+            <rect x="220" y="220" width="120" height="90" class="plan-building" tabindex="0" role="button" data-unit="bothy" aria-label="The Bothy — jump to details"/>
             <text x="280" y="270" text-anchor="middle" class="plan-label">The Bothy</text>
 
             <rect x="380" y="60" width="220" height="290" fill="none" stroke="rgba(251,248,242,.18)" stroke-dasharray="4 6"/>
@@ -410,7 +410,7 @@ footer a{color:#E6DFD1;text-decoration:underline;}
       <div class="enquire-copy">
         <p class="eyebrow">Enquire</p>
         <h2 style="font-size:clamp(26px,4vw,38px);">Ask about dates.</h2>
-        <p>Get in touch directly to ask about dates for The Barn, The Byre or The Bothy. In this concept, the enquiry route matches how Williamstone already takes bookings — direct, by phone or email, no third-party platform in between.</p>
+        <p>Get in touch directly to ask about dates for The Barn, The Byre or The Bothy. In this concept, the enquiry route matches how Williamstone already takes bookings — direct, by email, no third-party platform in between.</p>
       </div>
       <div class="contact-card">
         <h3>Get in touch</h3>
@@ -418,10 +418,6 @@ footer a{color:#E6DFD1;text-decoration:underline;}
           <div class="contact-item">
             <span class="clabel">Email</span>
             <a href="mailto:info@williamstonefarmsteadings.com">info@williamstonefarmsteadings.com</a>
-          </div>
-          <div class="contact-item">
-            <span class="clabel">Phone</span>
-            <a href="tel:+441620481107">01620 481107</a>
           </div>
         </div>
         <div class="unit-ctas">
@@ -450,16 +446,17 @@ footer a{color:#E6DFD1;text-decoration:underline;}
     buildings.forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-unit') === unit); });
     keyItems.forEach(function(k){ k.classList.toggle('is-active', k.getAttribute('data-unit') === unit); });
   }
+  function activateUnit(unit){
+    setActive(unit);
+    var el = document.getElementById('unit-' + unit) || document.getElementById('units');
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
   buildings.forEach(function(b){
     b.addEventListener('mouseenter', function(){ setActive(b.getAttribute('data-unit')); });
     b.addEventListener('focus', function(){ setActive(b.getAttribute('data-unit')); });
-    b.addEventListener('click', function(){
-      var unit = b.getAttribute('data-unit');
-      var el = document.getElementById('unit-' + unit) || document.getElementById('units');
-      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
-    });
+    b.addEventListener('click', function(){ activateUnit(b.getAttribute('data-unit')); });
     b.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateUnit(b.getAttribute('data-unit')); }
     });
   });
   keyItems.forEach(function(k){
